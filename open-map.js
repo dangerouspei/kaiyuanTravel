@@ -55,10 +55,40 @@ function loadResource(tag, attributes) {
   });
 }
 
-function styleBaseMap(map) {
+function firstLabelLine(expression) {
+  return ['let', 'label', expression, ['slice', ['var', 'label'], 0,
+    ['index-of', '\n', ['concat', ['var', 'label'], '\n']]]];
+}
+
+function chineseName() {
+  const maxNameLength = 40;
+  // Untranslated tile names can contain two scripts. Only keep the native fallback when it uses Han characters.
+  const native = ['var', 'native'];
+  const allowedPunctuation = ['literal', [...'0123456789 ·・—-（）()、，。']];
+  const allowedCharacters = Array.from({ length: maxNameLength }, (_, index) =>
+    ['let', 'character', ['slice', native, index, index + 1], ['any',
+      ['==', ['var', 'character'], ''],
+      ['all', ['>=', ['var', 'character'], '\u3400'], ['<=', ['var', 'character'], '\u9fff']],
+      ['in', ['var', 'character'], allowedPunctuation]]]);
+  return ['coalesce', ['get', 'name:zh-Hans'], ['get', 'name:zh'], ['get', 'name:zh-Hant'],
+    ['let', 'native', ['coalesce', ['get', 'name:nonlatin'], ['get', 'name'], ''],
+      ['case', ['all', ['<=', ['length', native], maxNameLength], ...allowedCharacters], native, '']]];
+}
+
+function styleBaseMap(map, chineseLabelArea) {
   const { layers } = map.getStyle();
+  const chineseCountry = ['in', ['coalesce', ['get', 'iso_a2'], ''], ['literal', ['CN', 'HK', 'MO', 'TW']]];
+  const chineseLabels = chineseLabelArea && ['case',
+    ['any', chineseCountry, ['within', chineseLabelArea]],
+    firstLabelLine(chineseName()),
+    firstLabelLine(['coalesce', ['get', 'name:en'],
+      ['case', ['has', 'name:nonlatin'], '', ['coalesce', ['get', 'name:latin'], ['get', 'name_en'], '']]])];
   for (const layer of layers) {
-    if (layer.type !== 'symbol' || layer['source-layer'] !== 'place' || !layer.layout?.['text-field']) continue;
+    if (layer.type !== 'symbol' || !layer.layout?.['text-field']) continue;
+    if (chineseLabels && /"name(?=[:_"}])/.test(JSON.stringify(layer.layout['text-field']))) {
+      map.setLayoutProperty(layer.id, 'text-field', chineseLabels);
+    }
+    if (layer['source-layer'] !== 'place') continue;
     if (/country/i.test(layer.id)) {
       const original = layer.paint?.['text-color'];
       map.setPaintProperty(layer.id, 'text-color', [
@@ -115,6 +145,10 @@ function addRoutes(map, routes) {
 }
 
 export async function openFreeRoadMap(container, routes, onChange, chinaBounds) {
+  // Natural Earth 1:50m admin-0, v5.1.2. This geometry only selects label language.
+  const labelArea = fetch(new URL('./assets/zh-label-area.json', import.meta.url), { signal: AbortSignal.timeout(4000) })
+    .then(response => response.ok ? response.json() : null)
+    .catch(() => null);
   await Promise.all([
     loadResource('link', { rel: 'stylesheet', href: MAPLIBRE_CDN + '/maplibre-gl.css' }),
     loadResource('script', { src: MAPLIBRE_CDN + '/maplibre-gl.js' })
@@ -150,7 +184,7 @@ export async function openFreeRoadMap(container, routes, onChange, chinaBounds) 
     if (!map.queryRenderedFeatures().length) {
       throw new Error('OpenFreeMap loaded without visible map features');
     }
-    styleBaseMap(map);
+    styleBaseMap(map, await labelArea);
     addRoutes(map, routes);
     for (const name of ['move', 'resize']) map.on(name, onChange);
   } catch (error) {

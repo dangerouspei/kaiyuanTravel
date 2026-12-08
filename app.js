@@ -1,4 +1,4 @@
-import { openRoadMap } from './road-map.js';
+import { openRoadMap } from './road-map.js?v=2';
 import { setupReviewRequests } from './review-requests.js?v=13';
 
 const $ = (selector) => document.querySelector(selector);

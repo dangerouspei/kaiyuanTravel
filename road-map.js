@@ -1,5 +1,5 @@
 import { mapConfig } from './map-config.js';
-import { openFreeRoadMap } from './open-map.js';
+import { openFreeRoadMap } from './open-map.js?v=2';
 
 const CHINA_VIEW = [[73, 3], [135.2, 54]];
 const ZOOM_RANGE = [2, 19];
