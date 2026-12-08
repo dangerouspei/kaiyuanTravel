@@ -1,5 +1,5 @@
 import { openRoadMap } from './road-map.js';
-import { setupReviewRequests } from './review-requests.js?v=12';
+import { setupReviewRequests } from './review-requests.js?v=13';
 
 const $ = (selector) => document.querySelector(selector);
 const viewport = $('.viewport');

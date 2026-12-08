@@ -249,9 +249,9 @@ export function setupReviewRequests(places) {
         title.rel = 'noopener noreferrer';
       }
       const details = textNode('span', 'request-review-details', '');
-      const update = textNode('button', 'request-update', '更新');
+      const update = textNode('button', 'request-update', '求更新');
       update.type = 'button';
-      update.setAttribute('aria-label', `催更${name}的点评`);
+      update.setAttribute('aria-label', `求更新：${name}的点评`);
       actionButtons.set(code, update);
       update.addEventListener('click', () => castVote(code));
       details.append(textNode('span', 'request-year', dates.join('、') || '日期待补'), update);
