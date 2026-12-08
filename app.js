@@ -5,6 +5,7 @@ const $ = (selector) => document.querySelector(selector);
 const viewport = $('.viewport');
 const stage = $('.map-stage');
 const markers = $('.markers');
+const mapContainer = $('.road-map');
 const detail = $('.detail');
 const filters = $('.filters');
 const provinceFilter = $('.province-select');
@@ -477,7 +478,16 @@ function attachControls() {
   $('.zoom-in').addEventListener('click', () => zoomCenter(1.45));
   $('.zoom-out').addEventListener('click', () => zoomCenter(1 / 1.45));
   viewport.addEventListener('wheel', event => {
-    if (roadMap) return;
+    if (roadMap) {
+      if (!markers.contains(event.target)) return;
+      const target = document.elementsFromPoint(event.clientX, event.clientY)
+        .find(element => mapContainer.contains(element));
+      if (!target) return;
+      // Markers sit above the SDK's wheel listener. Forward once to the map beneath them.
+      event.preventDefault();
+      target.dispatchEvent(new WheelEvent('wheel', event));
+      return;
+    }
     event.preventDefault();
     const rect = viewport.getBoundingClientRect();
     const factor = Math.exp(-Math.sign(event.deltaY) * .23);
@@ -657,7 +667,6 @@ async function start() {
     atlasPlaces = places.filter(place => place.province === '江苏' && place.city === '常州');
     setupReviewRequests(places);
     routes = routeGeometry(data);
-    const mapContainer = $('.road-map');
     message.textContent = '正在加载道路底图…';
     message.hidden = false;
     mapContainer.hidden = false;
