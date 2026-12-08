@@ -82,12 +82,16 @@ function buildFilters() {
     const button = document.createElement('button');
     button.className = 'filter';
     button.type = 'button';
+    button.setAttribute('aria-label', rating);
     button.setAttribute('aria-pressed', 'true');
     applyColor(button, rating);
     const icon = document.createElement('span');
     icon.className = 'filter-glyph';
     icon.innerHTML = glyph(rating);
-    button.append(icon, rating);
+    const label = document.createElement('span');
+    label.className = 'filter-label';
+    label.textContent = rating;
+    button.append(icon, label);
     button.addEventListener('click', () => {
       if (selected.has(rating)) selected.delete(rating);
       else selected.add(rating);

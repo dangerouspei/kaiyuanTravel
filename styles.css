@@ -606,8 +606,22 @@ button { font: inherit; cursor: pointer; }
   .request-column h3 { padding-inline: 4px; }
 }
 @media (max-width: 605px) {
-  .filterbar:has(.review-controls:not([hidden])) { align-items: flex-start; flex-direction: column; gap: 6px; }
-  .review-controls { width: 100%; }
+  .topbar { gap: 6px; padding: max(8px, env(safe-area-inset-top)) 10px 8px; }
+  .brand-tools { width: 100%; justify-content: space-between; flex-wrap: nowrap; gap: 6px; }
+  .brand { font-size: 16px; gap: 6px; }
+  .brand img { width: 28px; height: 28px; }
+  .brand-actions { gap: 5px; }
+  .mode-switch button { padding-inline: 7px; font-size: 12px; }
+  .request-open { padding-inline: 7px; font-size: 12px; }
+  .filterbar, .review-controls, .filters { gap: 4px; }
+  .province-select { max-width: 84px; padding-inline: 8px 22px; font-size: 13px; }
+  .province-filter::after { right: 9px; }
+  .filters { flex: 1; min-width: 0; }
+  .filter { min-width: 0; padding-inline: 0; }
+  .filter-label { display: none; }
+  .filter-glyph { width: 22px; height: 22px; }
+  .map-info summary { padding-inline: 7px; gap: 5px; font-size: 13px; }
+  .map-info-panel { width: min(346px, calc(100vw - 20px)); }
   .season-filters { gap: 5px; flex: 1; }
   .season-filters button { min-width: 0; flex: 1; padding: 0 7px; }
 }
@@ -615,10 +629,6 @@ button { font: inherit; cursor: pointer; }
   .topbar { min-height: 58px; }
   .map-frame { margin-bottom: 8px; }
   .map-tools { top: 9px; right: 10px; }
-}
-@media (max-width: 440px) {
-  .filters { flex-wrap: wrap; }
-  .filter { flex: 1 0 auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
