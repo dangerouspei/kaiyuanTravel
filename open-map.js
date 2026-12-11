@@ -36,6 +36,14 @@ export function toWgs84([longitude, latitude]) {
   return [x, y];
 }
 
+export function toGcj02([longitude, latitude]) {
+  if (longitude < 72.004 || longitude > 137.8347 || latitude < .8293 || latitude > 55.8271) {
+    return [longitude, latitude];
+  }
+  const [east, north] = gcjOffset(longitude, latitude);
+  return [longitude + east, latitude + north];
+}
+
 function loadResource(tag, attributes) {
   return new Promise((resolve, reject) => {
     const node = Object.assign(document.createElement(tag), attributes);
@@ -193,10 +201,16 @@ export async function openFreeRoadMap(container, routes, onChange, chinaBounds) 
   }
 
   const projected = new WeakMap();
-  const fit = bounds => map.fitBounds(bounds, { padding: 22, duration: 0 });
+  const fit = (bounds, options = {}) => map.fitBounds(bounds, { padding: 22, duration: 0, ...options });
   return {
     china: () => fit(chinaBounds),
-    fitBounds: bounds => fit(bounds.map(toWgs84)),
+    fitBounds: (bounds, options) => fit(bounds.map(toWgs84), options),
+    focus: (coordinates, zoom) => map.jumpTo({ center: toWgs84(coordinates), zoom }),
+    saveView: () => {
+      const center = map.getCenter();
+      const zoom = map.getZoom();
+      return () => map.jumpTo({ center, zoom });
+    },
     project: coordinates => {
       if (!projected.has(coordinates)) projected.set(coordinates, toWgs84(coordinates));
       const { x, y } = map.project(projected.get(coordinates));

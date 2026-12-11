@@ -1,5 +1,6 @@
 import { mapConfig } from './map-config.js';
-import { openFreeRoadMap } from './open-map.js?v=2';
+import { openFreeRoadMap } from './open-map.js?v=3';
+export { toGcj02 } from './open-map.js?v=3';
 
 const CHINA_VIEW = [[73, 3], [135.2, 54]];
 const ZOOM_RANGE = [2, 19];
@@ -71,10 +72,23 @@ async function openAMap(container, routes, onChange, { key, security }) {
     map.destroy();
     throw error;
   }
-  const fit = ([southwest, northeast]) => map.setBounds(new AMap.Bounds(southwest, northeast));
+  const fit = ([southwest, northeast], { padding, maxZoom } = {}) => {
+    const bounds = new AMap.Bounds(southwest, northeast);
+    if (padding === undefined) return map.setBounds(bounds);
+    const insets = typeof padding === 'number' ? [padding, padding, padding, padding]
+      : [padding.top, padding.bottom, padding.left, padding.right];
+    map.setBounds(bounds, true, insets);
+    if (maxZoom !== undefined && map.getZoom() > maxZoom) map.setZoom(maxZoom, true);
+  };
   return {
     china: () => fit(CHINA_VIEW),
     fitBounds: fit,
+    focus: (coordinates, zoom) => map.setZoomAndCenter(zoom, coordinates),
+    saveView: () => {
+      const center = map.getCenter();
+      const zoom = map.getZoom();
+      return () => map.setZoomAndCenter(zoom, center);
+    },
     project: ([lng, lat]) => {
       const point = map.lngLatToContainer(new AMap.LngLat(lng, lat));
       return [point.getX(), point.getY()];

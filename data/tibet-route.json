@@ -1,0 +1,376 @@
+{
+  "title": "西藏拉萨林芝 8日深度游（测试示例）",
+  "articleUrl": "https://mp.weixin.qq.com/s/PJEwuaqXsy6mpMH3Dk4xCQ",
+  "province": "西藏",
+  "seasons": [
+    "春",
+    "夏",
+    "秋",
+    "冬"
+  ],
+  "summary": "拉萨 → 林芝 → 雅鲁藏布大峡谷 → 巴松措 → 拉萨",
+  "video": "https://www.bilibili.com/video/BV1Pu4y1i7cH",
+  "days": [
+    {
+      "day": 1,
+      "title": "拉萨集合",
+      "defaultStop": 0,
+      "meals": "无",
+      "hotel": "拉萨柳梧万达亚朵酒店或同级",
+      "hotelDetails": "海拔约3600米，有供氧",
+      "stops": [
+        {
+          "name": "拉萨集合",
+          "note": "接机/站后前往酒店办理入住",
+          "coordinates": [
+            91.1172,
+            29.6533
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "src": "./assets/tibet-route/photo-1.webp",
+          "caption": "日光之城 · 拉萨远眺布达拉宫"
+        },
+        {
+          "src": "./assets/tibet-route/photo-2.webp",
+          "caption": "布达拉宫多角度实景合集"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "title": "大昭寺 & 林芝",
+      "defaultStop": 2,
+      "meals": "早餐、午餐",
+      "hotel": "林芝工布天街林海公园亚朵酒店或同级",
+      "hotelDetails": "海拔约3000米，有供氧",
+      "stops": [
+        {
+          "name": "拉萨",
+          "drive": "车程约30分钟",
+          "coordinates": [
+            91.1172,
+            29.6533
+          ]
+        },
+        {
+          "name": "喝甜茶",
+          "note": "活动时间: 约1小时",
+          "drive": "车程约30分钟",
+          "coordinates": null
+        },
+        {
+          "name": "大昭寺",
+          "note": "游览时间: 约1.5小时",
+          "drive": "车程约6小时",
+          "coordinates": [
+            91.131258,
+            29.65293
+          ]
+        },
+        {
+          "name": "住林芝",
+          "note": "沿拉林高等级公路风光",
+          "coordinates": [
+            94.36,
+            29.65
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "src": "./assets/tibet-route/photo-3.webp",
+          "caption": "西藏江南 · 林芝峡谷雪峰"
+        },
+        {
+          "src": "./assets/tibet-route/photo-1.webp",
+          "caption": "拉萨城区出发前风光"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "title": "雅鲁藏布大峡谷 · 索松村",
+      "defaultStop": 1,
+      "meals": "早餐、午餐",
+      "hotel": "半山壹号富氧酒店(索松村店)或同级",
+      "hotelDetails": "海拔约2900米，有供氧",
+      "stops": [
+        {
+          "name": "林芝",
+          "drive": "车程约3小时",
+          "coordinates": [
+            94.36,
+            29.65
+          ]
+        },
+        {
+          "name": "雅鲁藏布大峡谷",
+          "note": "游览时间: 约4小时",
+          "drive": "车程约30分钟",
+          "coordinates": [
+            94.936679,
+            29.61578
+          ]
+        },
+        {
+          "name": "索松村探索观景",
+          "note": "游览时间: 约2小时",
+          "coordinates": [
+            94.891379,
+            29.576314
+          ]
+        },
+        {
+          "name": "住索松村",
+          "coordinates": [
+            94.891379,
+            29.576314
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "src": "./assets/tibet-route/photo-3.webp",
+          "caption": "索松村远眺南迦巴瓦峰与大峡谷"
+        },
+        {
+          "src": "./assets/tibet-route/photo-4.webp",
+          "caption": "藏东南雪山林海盛景"
+        }
+      ]
+    },
+    {
+      "day": 4,
+      "title": "巴松措 · 结巴村",
+      "defaultStop": 2,
+      "meals": "早餐、午餐",
+      "hotel": "庆美清源观景酒店或同级",
+      "hotelDetails": "海拔约3400米，无供氧",
+      "stops": [
+        {
+          "name": "索松村",
+          "drive": "车程约3小时",
+          "coordinates": [
+            94.891379,
+            29.576314
+          ]
+        },
+        {
+          "name": "午餐",
+          "drive": "车程约1小时",
+          "coordinates": null
+        },
+        {
+          "name": "巴松措（湖心岛、达切拉观景台）",
+          "note": "游玩总时间: 约3.5小时",
+          "coordinates": [
+            93.966838,
+            30.010788
+          ]
+        },
+        {
+          "name": "结巴村",
+          "coordinates": null
+        },
+        {
+          "name": "住巴松措",
+          "note": "湖畔静谧之夜",
+          "coordinates": [
+            93.966838,
+            30.010788
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "src": "./assets/tibet-route/photo-4.webp",
+          "caption": "巴松措湖心岛 · 达切拉视角"
+        },
+        {
+          "src": "./assets/tibet-route/photo-3.webp",
+          "caption": "巴松措周边雪山森林"
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "title": "藏香制作 & 八廓街",
+      "defaultStop": 3,
+      "meals": "早餐、午餐",
+      "hotel": "拉萨柳梧万达亚朵酒店或同级",
+      "hotelDetails": "海拔约3600米，有供氧",
+      "stops": [
+        {
+          "name": "巴松措",
+          "drive": "车程约2小时",
+          "coordinates": [
+            93.966838,
+            30.010788
+          ]
+        },
+        {
+          "name": "午餐",
+          "drive": "车程约3.5小时",
+          "coordinates": null
+        },
+        {
+          "name": "藏香制作",
+          "note": "体验时间: 约1小时",
+          "coordinates": null
+        },
+        {
+          "name": "八廓街自由活动",
+          "note": "活动时间: 约2小时",
+          "drive": "车程约30分钟",
+          "coordinates": [
+            91.131998,
+            29.652712
+          ]
+        },
+        {
+          "name": "住拉萨",
+          "coordinates": [
+            91.1172,
+            29.6533
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "src": "./assets/tibet-route/photo-2.webp",
+          "caption": "回到拉萨 · 漫步老城街巷"
+        },
+        {
+          "src": "./assets/tibet-route/photo-1.webp",
+          "caption": "拉萨黄金时刻天际线"
+        }
+      ]
+    },
+    {
+      "day": 6,
+      "title": "布达拉宫 & 色拉寺辩经",
+      "defaultStop": 1,
+      "meals": "早餐、午餐",
+      "hotel": "拉萨柳梧万达亚朵酒店或同级",
+      "hotelDetails": "海拔约3600米，有供氧",
+      "stops": [
+        {
+          "name": "拉萨",
+          "coordinates": [
+            91.1172,
+            29.6533
+          ]
+        },
+        {
+          "name": "布达拉宫",
+          "note": "游览时间: 约3小时",
+          "drive": "车程约30分钟",
+          "coordinates": [
+            91.116902,
+            29.657176
+          ]
+        },
+        {
+          "name": "色拉寺辩经",
+          "note": "参观时间: 约3小时",
+          "drive": "车程约30分钟",
+          "coordinates": [
+            91.13328,
+            29.697937
+          ]
+        },
+        {
+          "name": "住拉萨",
+          "coordinates": [
+            91.1172,
+            29.6533
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "src": "./assets/tibet-route/photo-1.webp",
+          "caption": "布达拉宫正面全景"
+        },
+        {
+          "src": "./assets/tibet-route/photo-2.webp",
+          "caption": "布达拉宫多视角拼图"
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "title": "扎基寺 & 羊卓雍措",
+      "defaultStop": 0,
+      "meals": "早餐、午餐",
+      "hotel": "拉萨柳梧万达亚朵酒店或同级",
+      "hotelDetails": "海拔约3600米，有供氧",
+      "stops": [
+        {
+          "name": "拉萨",
+          "drive": "车程约30分钟",
+          "coordinates": [
+            91.1172,
+            29.6533
+          ]
+        },
+        {
+          "name": "扎基寺",
+          "note": "游览时间: 约1小时",
+          "drive": "车程约2.5小时",
+          "coordinates": null
+        },
+        {
+          "name": "羊卓雍措",
+          "note": "游览时间: 约2.5小时",
+          "drive": "车程约2.5小时",
+          "coordinates": null
+        },
+        {
+          "name": "住拉萨",
+          "coordinates": [
+            91.1172,
+            29.6533
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "src": "./assets/tibet-route/photo-5.webp",
+          "caption": "圣湖羊卓雍措 · 岗巴拉俯瞰"
+        },
+        {
+          "src": "./assets/tibet-route/photo-4.webp",
+          "caption": "西藏三大圣湖对比风貌"
+        }
+      ]
+    },
+    {
+      "day": 8,
+      "title": "拉萨散团返程",
+      "defaultStop": 0,
+      "meals": "早餐",
+      "hotel": "无",
+      "hotelDetails": "",
+      "stops": [
+        {
+          "name": "拉萨散团返程",
+          "note": "根据航班/车次安排送机送站",
+          "coordinates": [
+            91.1172,
+            29.6533
+          ]
+        }
+      ],
+      "photos": [
+        {
+          "src": "./assets/tibet-route/photo-1.webp",
+          "caption": "告别拉萨 · 圆满收官"
+        }
+      ]
+    }
+  ]
+}

@@ -7,7 +7,8 @@
   <title>开元心旅行</title>
   <link rel="icon" href="./assets/logo.webp" type="image/webp">
   <link rel="stylesheet" href="./styles.css?v=12">
-  <script type="module" src="./app.js?v=17"></script>
+  <link rel="stylesheet" href="./route-view.css?v=3">
+  <script type="module" src="./app.js?v=20"></script>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" class="rating-clip-defs">
@@ -86,9 +87,63 @@
     <div class="map-scale" aria-hidden="true"><span></span><i></i></div>
     <span class="map-note" hidden>常州示意底图</span>
     <p class="map-message" role="status" hidden></p>
-    <p class="map-message route-empty" role="status" hidden>暂时没有路线</p>
     <section class="detail" aria-label="景点详情" hidden></section>
     <p class="sr-only" aria-live="polite" id="filter-status"></p>
+  </main>
+  <main class="route-view" aria-label="旅行路线" hidden>
+    <p class="route-status" role="status">正在加载路线…</p>
+    <div class="route-workspace" hidden>
+      <aside class="route-itinerary route-panel" aria-labelledby="route-title" data-route-panel="itinerary">
+        <header class="route-itinerary-header">
+          <h2 id="route-title"></h2>
+          <div class="route-days" role="group" aria-label="选择行程天数"></div>
+        </header>
+        <div class="route-day-list"></div>
+      </aside>
+      <section class="route-map-panel" aria-label="行程地图">
+        <div class="route-map"></div>
+        <div class="route-map-banner">
+          <span class="route-map-name"></span>
+          <button class="route-overview" type="button" disabled>全景</button>
+        </div>
+        <p class="route-map-status" role="status" hidden></p>
+        <div class="map-tools route-map-tools" aria-label="路线地图控制">
+          <div class="zoom-tools">
+            <button class="route-zoom-in" type="button" aria-label="放大" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+            <button class="route-zoom-out" type="button" aria-label="缩小" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          </div>
+        </div>
+        <p class="route-map-legend">路线示意 · 灰色站点待补坐标</p>
+      </section>
+      <div class="route-mobile-tabs" role="group" aria-label="路线详情">
+        <button type="button" data-route-tab="itinerary" aria-pressed="true">每日行程</button>
+        <button type="button" data-route-tab="media" aria-pressed="false">图片与视频</button>
+      </div>
+      <aside class="route-media" data-route-panel="media" aria-label="景点图片和视频">
+        <section class="route-panel route-photo" aria-labelledby="route-photo-title">
+          <header class="route-media-header">
+            <h3 id="route-photo-title"></h3>
+            <button class="route-locate" type="button">定位</button>
+          </header>
+          <figure class="route-photo-stage">
+            <img class="route-photo-image" loading="lazy" alt="">
+            <figcaption></figcaption>
+          </figure>
+          <div class="route-photo-controls" aria-label="切换行程图片"></div>
+        </section>
+        <section class="route-panel route-video" aria-labelledby="route-video-title">
+          <header class="route-media-header">
+            <h3 id="route-video-title"></h3>
+            <button class="route-locate" type="button">定位</button>
+          </header>
+          <div class="route-video-player" hidden></div>
+          <div class="route-video-actions">
+            <button class="route-play" type="button">播放 B 站视频</button>
+            <a class="route-video-link" target="_blank" rel="noopener noreferrer">在 B 站打开</a>
+          </div>
+        </section>
+      </aside>
+    </div>
   </main>
   <dialog class="request-dialog" aria-labelledby="request-title">
     <header class="request-header">

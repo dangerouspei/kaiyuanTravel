@@ -1,4 +1,4 @@
-import { openRoadMap } from './road-map.js?v=2';
+import { openRoadMap } from './road-map.js?v=3';
 import { setupReviewRequests } from './review-requests.js?v=13';
 
 const $ = (selector) => document.querySelector(selector);
@@ -42,11 +42,15 @@ let minZoom = 0.3;
 let maxZoom = 7;
 let mapReady = false;
 let roadMap = null;
+let roadMapFinished = false;
 let activePlace = null;
 let openGroup = null;
 let animation = 0;
 let pendingFocus = null;
 let routeMode = false;
+let routeProvince = '';
+let routeView;
+let routeLoading;
 const markerButtons = new Map();
 
 // The SVG atlas uses the same local projection for its geometry, POIs and routes.
@@ -114,11 +118,41 @@ function setRouteMode(enabled) {
   $('.review-controls').hidden = enabled;
   $('.map-info').open = false;
   $('.season-filters').hidden = !enabled;
-  $('.map-frame').classList.toggle('route-mode', enabled);
-  $('.route-empty').hidden = !enabled;
   pendingFocus = null;
   closeDetail();
+  $('.map-frame').classList.toggle('route-mode', enabled);
+  $('.map-frame').inert = enabled;
+  $('.route-view').hidden = !enabled;
+  provinceFilter.value = enabled ? routeProvince : selectedProvince;
+  if (enabled) showRouteView();
+  else {
+    routeView?.hide();
+    roadMap?.resize?.();
+  }
   scheduleRender();
+}
+
+async function showRouteView() {
+  const root = $('.route-view');
+  const status = root.querySelector('.route-status');
+  try {
+    if (!routeView) {
+      status.textContent = '正在加载路线…';
+      routeLoading ??= import('./route-view.js?v=3')
+        .then(module => module.createRouteView(root, viewport, markers, $('.map-scale')));
+      routeView = await routeLoading;
+    }
+    if (routeMode) {
+      const seasons = [...document.querySelectorAll('.season-filters [aria-pressed="true"]')]
+        .map(button => button.textContent.trim());
+      routeView.show(routeProvince, seasons, roadMap, roadMapFinished);
+      scheduleRender();
+    }
+  } catch {
+    routeLoading = undefined;
+    status.hidden = false;
+    status.textContent = '路线加载失败，请切换到点评后重新打开。';
+  }
 }
 
 function buildProvinceFilter() {
@@ -287,10 +321,15 @@ function newMarker(group) {
 
 function render() {
   animation = 0;
+  if (routeMode) {
+    routeView?.render();
+    if (roadMap) renderScale(roadMap.pixelsPerKm());
+    return;
+  }
   if (!mapReady) return;
   stage.style.transform = 'translate3d(' + camera.x + 'px,' + camera.y + 'px,0) scale(' + camera.z + ')';
   const { width, height } = size();
-  const groups = routeMode ? [] : groupVisiblePlaces(width, height);
+  const groups = groupVisiblePlaces(width, height);
   const boxes = groups.map(({x, y, places}) =>
     places.length === 1 ? [x - 17, y - 39, x + 17, y + 2] : [x - 20, y - 20, x + 20, y + 20]);
   const current = new Set();
@@ -319,7 +358,7 @@ function render() {
     pendingFocus = null;
   }
   const count = (roadMap ? places : atlasPlaces).filter(matchesFilters).length;
-  const status = routeMode ? '' : '当前显示 ' + count + ' 个景点';
+  const status = '当前显示 ' + count + ' 个景点';
   if ($('#filter-status').textContent !== status) $('#filter-status').textContent = status;
   message.hidden = count > 0;
   if (!count) {
@@ -331,7 +370,10 @@ function render() {
   const [minimum, maximum] = roadMap?.zoomRange ?? [minZoom, maxZoom];
   $('.zoom-in').disabled = zoom >= maximum - 0.001;
   $('.zoom-out').disabled = zoom <= minimum + 0.001;
-  const pixelsPerKm = roadMap?.pixelsPerKm() ?? 740 * camera.z / 94.7;
+  renderScale(roadMap?.pixelsPerKm() ?? 740 * camera.z / 94.7);
+}
+
+function renderScale(pixelsPerKm) {
   $('.map-scale').hidden = !Number.isFinite(pixelsPerKm) || pixelsPerKm <= 0;
   const km = [2000, 1000, 500, 200, 100, 50, 20, 10, 5, 2, 1, .5, .2, .1, .05, .02]
     .find(value => value * pixelsPerKm < 94) ?? .01;
@@ -467,10 +509,16 @@ function attachControls() {
   for (const button of $('.season-filters').querySelectorAll('button')) {
     button.addEventListener('click', () => {
       button.setAttribute('aria-pressed', button.getAttribute('aria-pressed') === 'false');
+      showRouteView();
     });
   }
   $('.reset').addEventListener('click', () => { closeDetail(); fitAll(); });
   provinceFilter.addEventListener('change', () => {
+    if (routeMode) {
+      routeProvince = provinceFilter.value;
+      showRouteView();
+      return;
+    }
     selectedProvince = provinceFilter.value;
     closeDetail();
     fitProvince();
@@ -479,7 +527,7 @@ function attachControls() {
   $('.zoom-out').addEventListener('click', () => zoomCenter(1 / 1.45));
   viewport.addEventListener('wheel', event => {
     if (roadMap) {
-      if (!markers.contains(event.target)) return;
+      if (!event.target.closest('.markers')) return;
       const target = document.elementsFromPoint(event.clientX, event.clientY)
         .find(element => mapContainer.contains(element));
       if (!target) return;
@@ -573,6 +621,7 @@ function attachControls() {
   let measured;
   new ResizeObserver(() => {
     const next = size();
+    if (!next.width || !next.height) return;
     if (!measured || next.width !== measured.width || next.height !== measured.height) {
       measured = next;
       if (roadMap) scheduleRender();
@@ -674,6 +723,7 @@ async function start() {
       $('.map-note').textContent = '在线底图加载失败 · 常州示意底图';
       return null;
     });
+    roadMapFinished = true;
     if (roadMap) {
       mapReady = true;
       buildProvinceFilter();
@@ -684,6 +734,7 @@ async function start() {
       $('.reset').title = '全国';
       $('.reset').setAttribute('aria-label', '回到全国地图');
       fitAll();
+      if (routeMode) showRouteView();
       return;
     }
     mapContainer.hidden = true;
@@ -695,8 +746,11 @@ async function start() {
     mapReady = true;
     buildProvinceFilter();
     fitAll();
+    if (routeMode) showRouteView();
     void useECharts();
   } catch {
+    roadMapFinished = true;
+    if (routeMode) showRouteView();
     message.textContent = '地图加载失败，请刷新重试。';
     message.hidden = false;
   }
